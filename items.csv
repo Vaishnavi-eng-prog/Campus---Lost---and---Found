@@ -1,0 +1,7 @@
+id,type,name,category,color,location,date,status
+L001,lost,Blue Water Bottle,Water Bottle,Blue,Library,2026-11-20,open
+F001,found,Blue Steel Water Bottle,Water Bottle,Blue,Library,2026-11-21,open
+L002,lost,Black USB C Charger,Charger,Black,Academic Block A,2026-11-18,open
+F002,found,Black Phone Charger,Charger,Black,Academic Block A,2026-11-20,open
+L003,lost,Red Notebook,Notebook,Red,Cafeteria,2026-11-15,returned
+F003,found,Green Pencil Case,Stationery,Green,Library,2026-11-19,open
