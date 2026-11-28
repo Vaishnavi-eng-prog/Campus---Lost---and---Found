@@ -12,12 +12,25 @@ VALID_TYPES = {"lost", "found"}
 VALID_STATUSES = {"open", "matched", "returned", "closed"}
 
 
-def load_items(path=DATA_FILE):
-    """Return validated item records, creating no data implicitly."""
+ def load_items(path=DATA_FILE):
+    """Load item records from CSV after checking its headers."""
     if not Path(path).exists():
         return []
+
     with open(path, newline="", encoding="utf-8") as file:
-        return list(csv.DictReader(file))
+        reader = csv.DictReader(file)
+
+        if not reader.fieldnames:
+            return []
+
+        missing_fields = [field for field in FIELDS if field not in reader.fieldnames]
+
+        if missing_fields:
+            raise ValueError(
+                "CSV is missing required columns: " + ", ".join(missing_fields)
+            )
+
+        return list(reader)
 
 
 def save_items(items, path=DATA_FILE):
